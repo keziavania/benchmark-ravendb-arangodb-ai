@@ -14,7 +14,7 @@ class ArticlesByCategoryAndDate(AbstractIndexCreationTask):
         super().__init__()
         self.map = (
             "from doc in docs.Articles "
-            "select new { doc.categories, doc.arxiv_id, doc.title }"
+            "select new { doc.categories, doc.update_date }"
         )
         self._index("categories", FieldIndexing.SEARCH)
 
