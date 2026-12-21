@@ -1,0 +1,33 @@
+services:
+  ravendb:
+    image: ravendb/ravendb:6.2-ubuntu-latest
+    container_name: bench-ravendb
+    ports:
+      - "8080:8080"
+      - "38888:38888"
+    environment:
+      - RAVEN_Setup_Mode=None
+      - RAVEN_License_Eula_Accepted=true
+      - RAVEN_Security_UnsecuredAccessAllowed=PublicNetwork
+    volumes:
+      - ./data/ravendb:/var/lib/ravendb/data
+    deploy:
+      resources:
+        limits:
+          cpus: '4.0'
+          memory: 4G
+
+  arangodb:
+    image: arangodb:3.12.3
+    container_name: bench-arangodb
+    ports:
+      - "8529:8529"
+    environment:
+      - ARANGO_ROOT_PASSWORD=password123
+    volumes:
+      - ./data/arangodb:/var/lib/arangodb3
+    deploy:
+      resources:
+        limits:
+          cpus: '4.0'
+          memory: 4G
