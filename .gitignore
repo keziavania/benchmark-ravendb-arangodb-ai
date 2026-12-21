@@ -8,3 +8,14 @@ data/dataset_100k.*
 data/*.json
 data/*.json.gz
 data/*.part*
+archive/
+data/arangodb/
+data/ravendb/
+dataset/*.json
+dataset/*.json.gz
+dataset/*.part*
+output/
+*.exe
+.vscode/
+
+
