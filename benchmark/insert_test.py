@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import time
 from pathlib import Path
 
@@ -60,6 +61,12 @@ def run_ravendb(data_file: Path) -> dict:
     return {"db": "ravendb", "count": count, "elapsed_s": elapsed, "throughput": throughput}
 
 
+def sanitize_key(raw_id: str, fallback_idx: int) -> str:
+    """Membersihkan karakter tidak valid untuk _key ArangoDB."""
+    cleaned = re.sub(r"[^a-zA-Z0-9_\-:.@(),=;$!*'%+]", "_", str(raw_id))
+    return cleaned if cleaned else f"doc_{fallback_idx}"
+
+
 def run_arangodb(data_file: Path) -> dict:
     """Menjalankan skenario S1 Bulk Insert pada ArangoDB."""
     from arango import ArangoClient
@@ -68,34 +75,56 @@ def run_arangodb(data_file: Path) -> dict:
     db = client.db(DB_NAME, username=ARANGO_USER, password=ARANGO_PASS)
     col = db.collection(COL_NAME)
 
+    col.truncate()
+    print(f"Koleksi '{COL_NAME}' dikosongkan. Count awal: {col.count()}")
+
     start = time.perf_counter()
     count = 0
+    total_created = 0
+    total_errors = 0
     batch = []
 
     with data_file.open("r", encoding="utf-8") as f:
-        for line in f:
+        for idx, line in enumerate(f, start=1):
             doc = json.loads(line)
-            doc["_key"] = str(doc["id"]).replace("/", "_")
+            doc["_key"] = sanitize_key(doc.get("id", idx), idx)
             batch.append(doc)
 
             if len(batch) >= BATCH_SIZE:
-                col.import_bulk(batch, overwrite=True)
+                res = col.import_bulk(batch, on_duplicate="replace")
+                total_created += res.get("created", 0)
+                total_errors += res.get("errors", 0)
                 count += len(batch)
                 batch.clear()
                 if count % 50000 == 0:
-                    print(f"[ArangoDB] Inserted: {count:,} docs...")
+                    print(f"[ArangoDB] Processed: {count:,} | Created: {total_created:,} | Errors: {total_errors}")
 
         if batch:
-            col.import_bulk(batch, overwrite=True)
+            res = col.import_bulk(batch, on_duplicate="replace")
+            total_created += res.get("created", 0)
+            total_errors += res.get("errors", 0)
             count += len(batch)
 
     elapsed = time.perf_counter() - start
-    throughput = count / elapsed if elapsed > 0 else 0.0
+    final_count = col.count()
+    throughput = final_count / elapsed if elapsed > 0 else 0.0
+
     print("\n=== HASIL S1 BULK INSERT ARANGODB ===")
-    print(f"Total Dokumen : {count:,}")
+    print(f"Diproses      : {count:,}")
+    print(f"Created       : {total_created:,}")
+    print(f"Errors        : {total_errors}")
+    print(f"Count di DB   : {final_count:,}  (WAJIB 500,000)")
     print(f"Total Waktu   : {elapsed:.2f} detik")
     print(f"Throughput    : {throughput:.2f} ops/detik")
-    return {"db": "arangodb", "count": count, "elapsed_s": elapsed, "throughput": throughput}
+    return {
+        "db": "arangodb",
+        "count": count,
+        "created": total_created,
+        "errors": total_errors,
+        "final_count": final_count,
+        "elapsed_s": elapsed,
+        "throughput": throughput,
+    }
 
 
 def main() -> None:
