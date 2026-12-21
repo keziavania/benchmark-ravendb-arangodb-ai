@@ -10,22 +10,7 @@ services:
       - RAVEN_License_Eula_Accepted=true
       - RAVEN_Security_UnsecuredAccessAllowed=PublicNetwork
     volumes:
-      - ./data/ravendb:/var/lib/ravendb/data
-    deploy:
-      resources:
-        limits:
-          cpus: '4.0'
-          memory: 4G
-
-  arangodb:
-    image: arangodb:3.12.3
-    container_name: bench-arangodb
-    ports:
-      - "8529:8529"
-    environment:
-      - ARANGO_ROOT_PASSWORD=password123
-    volumes:
-      - ./data/arangodb:/var/lib/arangodb3
+      - ./data:/var/lib/ravendb/data
     deploy:
       resources:
         limits:

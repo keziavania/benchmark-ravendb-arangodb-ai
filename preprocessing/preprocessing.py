@@ -8,7 +8,7 @@ from pathlib import Path
 # KONFIGURASI
 # ==========================================
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 INPUT_FILE = BASE_DIR / "dataset" / "arxiv-metadata-oai-snapshot.json"
 TEMP_FILE = BASE_DIR / "output" / "arxiv_clean_unique.jsonl"

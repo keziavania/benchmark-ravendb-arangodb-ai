@@ -143,7 +143,7 @@ def extract_gzip_archive(archive_path: Path, target_path: Path, skip_verify: boo
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Parse command-line arguments."""
-    default_output = Path(__file__).resolve().parent.parent / "data"
+    default_output = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(
         description=(
             "Unduh dan ekstrak dataset penuh Cornell arXiv "

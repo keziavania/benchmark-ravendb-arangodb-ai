@@ -2,8 +2,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import os
 
-# Buat folder khusus untuk menyimpan gambar grafik
-os.makedirs("grafik_laporan", exist_ok=True)
+RESULTS_DIR = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(RESULTS_DIR, exist_ok=True)
 
 # ==========================================
 # GANTI ANGKA [Run1, Run2, Run3] DENGAN DATA ASLI KALIAN
@@ -14,7 +14,7 @@ data = {
         "arango": [0, 0, 0],
         "ylabel": "Waktu Eksekusi (detik)",
         "title": "Perbandingan Waktu Bulk Insert 500K Dokumen (S1)",
-        "file": "grafik_laporan/gambar_5_1_s1_waktu.png",
+        "file": os.path.join(RESULTS_DIR, "gambar_5_1_s1_waktu.png"),
         "lower_better": True
     },
     "Throughput_S2_S4": {
@@ -31,7 +31,7 @@ data = {
         ],
         "ylabel": "Throughput (ops/detik)",
         "title": "Perbandingan Throughput Skenario S2–S4",
-        "file": "grafik_laporan/gambar_5_2_throughput.png"
+        "file": os.path.join(RESULTS_DIR, "gambar_5_2_throughput.png")
     },
     "Avg_Latency": {
         "labels": ["S2 (Read by Key)", "S3 (Query Filter)", "S4 (Update)"],
@@ -47,7 +47,7 @@ data = {
         ],
         "ylabel": "Average Latency (ms)",
         "title": "Perbandingan Rata-rata Latensi Skenario S2–S4",
-        "file": "grafik_laporan/gambar_5_3_avg_latency.png"
+        "file": os.path.join(RESULTS_DIR, "gambar_5_3_avg_latency.png")
     },
     "Resource_RAM_Disk": {
         "labels": ["Peak RAM (MB)", "Ukuran Disk (MB)"],
@@ -61,7 +61,7 @@ data = {
         ],
         "ylabel": "Kapasitas (MB)",
         "title": "Perbandingan Penggunaan Memori Puncak & Ukuran Disk",
-        "file": "grafik_laporan/gambar_5_4_resource.png"
+        "file": os.path.join(RESULTS_DIR, "gambar_5_4_resource.png")
     }
 }
 

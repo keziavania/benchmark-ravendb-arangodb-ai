@@ -11,11 +11,11 @@ data/*.part*
 archive/
 data/arangodb/
 data/ravendb/
+ravendb/data/
+arangodb/data/
 dataset/*.json
 dataset/*.json.gz
 dataset/*.part*
 output/
 *.exe
 .vscode/
-
-
