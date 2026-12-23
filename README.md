@@ -11,11 +11,11 @@ Repositori ini berisi seluruh konfigurasi kontainer Docker, skrip prapemrosesan 
 
 ## Anggota Kelompok 11 & Pembagian Peran
 
-| No | Nama Lengkap | NIM | Peran & Tanggung Jawab Utama |
-| :-: | :--- | :-: | :--- |
-| 1 | **Petra** | `12S24002` | Ketua Proyek, Penanggung Jawab Utama **RavenDB** (Profil Dimensi 1–7 & Eksperimen RavenDB), Konfigurasi Docker |
-| 2 | **Kezia Vania Pasaribu** | `12S24009` | Penanggung Jawab Utama **ArangoDB** (Profil Dimensi 1–7 & Eksperimen ArangoDB), Manajemen Referensi, Analisis Kebutuhan AI & Studi Kasus |
-| 3 | **Rahel Juri Elisabet Silaban** | `12S24054` | Koordinator Dataset arXiv, Skrip Metrik & Grafik, Sintesis Literatur & Finalisasi Paper JICSA |
+| No | Nama Lengkap | NIM | Peran Utama | Tanggung Jawab Spesifik |
+| :-: | :--- | :-: | :--- | :--- |
+| 1 | **Petra Naibaho** | `12S24002` | Lead RavenDB & Infrastruktur Docker | Instalasi RavenDB via Docker, konfigurasi skema & indeks, menjalankan skrip benchmark RavenDB, serta menyusun profil dimensi 1–7 RavenDB. |
+| 2 | **Kezia Pasaribu** | `12S24009` | Lead ArangoDB & Preprocessing Data | Preprocessing 500.000 record arXiv JSONL, instalasi ArangoDB, konfigurasi AQL & indeks, serta menyusun profil dimensi 1–7 ArangoDB. |
+| 3 | **Rahel Silaban** | `12S24054` | Lead Analisis AI, Visualisasi & Sintesis | Pengolahan metrik statistik (rata-rata & simpangan baku), pembuatan grafik perbandingan, analisis 5 kebutuhan AI, studi kasus, dan finalisasi laporan. |
 
 ---
 
